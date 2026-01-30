@@ -17,7 +17,7 @@ def SzoElokeszito (words):
     randomSzoLista = []
     for i in range(len(randomSzo)):
         randomSzoLista.append(randomSzo[i]) 
-    return randomSzo, randomSzoLista
+    return randomSzoLista
     
 #print(SzoElokeszito(words)) # output teszt 
 
