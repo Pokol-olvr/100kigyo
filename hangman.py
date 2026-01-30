@@ -2,4 +2,7 @@ import random
 
 words = ["kirakó","kutyaütő","elme","alabástrom","abraka"]
 
-Guesd = True
+guessing = False
+hiba = 0
+talalat = 0
+
