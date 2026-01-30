@@ -12,18 +12,26 @@ guessing = False
 
 def szoElokeszito (words):
     randomSzo = random.choice(words)
-    Lista = []
+    betuLista = []
     for i in range(len(randomSzo)):
-        Lista.append(randomSzo[i]) 
-    return Lista
+        betuLista.append(randomSzo[i]) 
+    return betuLista
 
-randomSzoLista = szoElokeszito(words)
+#random szo méretű üres listát készít
 
+def kiiroLista (randomSzoLista):
+    lista = []
+    for i in range(len(randomSzoLista)):
+        lista.append(" ")
+    return lista
+
+#print(kiiroLista("alma"))
 #print(szoElokeszito(words)) # output teszt 
 
+randomSzoLista = szoElokeszito(words)
+uresLista = kiiroLista("alma")
 
-
-#comparator fv ami találat esetén listbe rakja az eredmnyt a kiiro fv segítségével.
+#comparator fv ami találat esetén listbe rakja az eredményt a kiiro fv segítségével.
 #ha nincs találat akkor pedig meghívja az akaszto fv-t.
 
 def comparator (randomSzoLista, guess):
@@ -31,17 +39,18 @@ def comparator (randomSzoLista, guess):
     for i in range(len(randomSzoLista)):
         if guess == randomSzoLista[i]:
             talalat = True
-            kiiro() # <- ez fogja kiírni a terminalba az adott betű helyét a listába 
+            kiiro(guess,uresLista,i) # <- ez fogja kiírni a terminalba az adott betű helyét a listába 
     if talalat == False:
         akaszto() # <- ez fogja az akasztót kiírni
-
-def akaszto():
-
-
-def kiiro():
+    print(uresLista)
     
+def akaszto():
+    print("asd")
+
+def kiiro(guess,uresLista,i): 
+    uresLista[i] = guess
 
 
-#comparator("alma","a")
+comparator("alma","a")
 
-#-----------------------------------------------------------v0.2
+#-----------------------------------------------------------v0.5
