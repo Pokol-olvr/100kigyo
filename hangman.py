@@ -20,3 +20,4 @@ def SzoElokeszito (words):
     return randomSzo, randomSzoLista
     
 #print(SzoElokeszito(words)) # output teszt 
+
