@@ -1,0 +1,1 @@
+words = ["kirakó","kutyaütő","elme","alabástrom","abraka"]
