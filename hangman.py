@@ -1,5 +1,17 @@
 import random
 
+title = """ 
+ _                                             
+| |                                            
+| |__   __ _ _ __   __ _ _ __ ___   __ _ _ __  
+| '_ \ / _' | '_ \ / _' | '_ ' _ \ / _' | '_ \ 
+| | | | (_| | | | | (_| | | | | | | (_| | | | |
+|_| |_|\__,_|_| |_|\__, |_| |_| |_|\__,_|_| |_|
+                    __/ |                      
+                   |___/"""
+
+print(title)
+
 #szavak listája
 
 words = ["kirakó","kutyaütő","elme","alabástrom","abraka"]
@@ -7,6 +19,7 @@ words = ["kirakó","kutyaütő","elme","alabástrom","abraka"]
 #számláló és ciklus feltétel
 
 guessing = False
+eletek = 6
 
 #random szo kiválasztása és darabolása 
 
@@ -41,16 +54,24 @@ def comparator (randomSzoLista, guess):
             talalat = True
             kiiro(guess,uresLista,i) # <- ez fogja kiírni a terminalba az adott betű helyét a listába 
     if talalat == False:
-        akaszto() # <- ez fogja az akasztót kiírni
-    print(uresLista)
-    
-def akaszto():
-    print("asd")
+       #dolgozni kell minuszElet()
+    #print(uresLista)
+
+print(eletek)
+def akaszto(eletek):
+       if eletek == 6:
+            print("""  +---+
+               |   |
+               0   |
+                   |
+                   |
+                   |
+            =========""")
 
 def kiiro(guess,uresLista,i): 
     uresLista[i] = guess
 
 
-comparator("alma","a")
+comparator("alma","b")
 
 #-----------------------------------------------------------v0.5
