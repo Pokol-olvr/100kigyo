@@ -12,13 +12,15 @@ title = """
 
 print(title)
 
+print("Üdvözöllek az akasztófa játékban!")
+
 #szavak listája
 
 words = ["kirakó","kutyaütő","elme","alabástrom","abraka"]
 
 #számláló és ciklus feltétel
 
-guessing = False
+guessing = True
 eletek = 6
 
 #random szo kiválasztása és darabolása 
@@ -42,7 +44,7 @@ def kiiroLista (randomSzoLista):
 #print(szoElokeszito(words)) # output teszt 
 
 randomSzoLista = szoElokeszito(words)
-uresLista = kiiroLista("alma")
+uresLista = kiiroLista(randomSzoLista)
 
 #comparator fv ami találat esetén listbe rakja az eredményt a kiiro fv segítségével.
 #ha nincs találat akkor pedig meghívja az akaszto fv-t.
@@ -54,24 +56,80 @@ def comparator (randomSzoLista, guess):
             talalat = True
             kiiro(guess,uresLista,i) # <- ez fogja kiírni a terminalba az adott betű helyét a listába 
     if talalat == False:
-       #dolgozni kell minuszElet()
-    #print(uresLista)
+        print("Nem talált!")
+        #print(uresLista)
+    return talalat
 
-print(eletek)
-def akaszto(eletek):
-       if eletek == 6:
-            print("""  +---+
-               |   |
-               0   |
-                   |
-                   |
-                   |
-            =========""")
+#vizualizálja az akasztófát 
 
-def kiiro(guess,uresLista,i): 
+def akaszto (eletek):
+    if eletek == 6:
+        print("""+---+
+                 |   |
+                     |
+                     |
+                     |
+                     |
+              =========""")
+    if eletek == 5:
+        print("""+---+
+                 |   |
+                 0   |
+                     |
+                     |
+                     |
+              =========""")
+    elif eletek == 4:
+        print("""+---+
+                 |   |
+                 0   |
+                 |   |
+                     |
+                     |
+              =========""")
+    elif eletek == 3:
+        print("""+---+
+                 |   |
+                 0   |
+                 |\  |
+                     |
+                     |
+              =========""")
+    elif eletek == 2:
+        print("""+---+
+                 |   |
+                 0   |
+                /|\  |
+                     |
+                     |
+              =========""")
+    elif eletek == 1:
+        print("""+---+
+                 |   |
+                 0   |
+                /|\  |
+                  \  |
+                     |
+              =========""")
+    elif eletek == 0:
+        print("""+---+
+                 |   |
+                 0   |
+                /|\  |
+                / \  |
+                     |
+              =========""")
+    
+
+def kiiro (guess,uresLista,i): 
     uresLista[i] = guess
 
+# itt kezdődik a játék
 
-comparator("alma","b")
+while(guessing):
+    akaszto(eletek)
+    guess = input("Írj egy betűt!: ").lower
+    if comparator(randomSzoLista, guess) == True:
 
-#-----------------------------------------------------------v0.5
+  
+
