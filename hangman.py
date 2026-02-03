@@ -50,7 +50,7 @@ uresLista = kiiroLista(randomSzoLista)
 #comparator fv ami találat esetén listbe rakja az eredményt a kiiro fv segítségével.
 #ha nincs találat akkor pedig meghívja az akaszto fv-t.
 
-def comparator (randomSzoLista, guess):
+def comparator (randomSzoLista, guess, eletek):
     talalat = False
     for i in range(len(randomSzoLista)):
         if guess == randomSzoLista[i]:
@@ -58,6 +58,7 @@ def comparator (randomSzoLista, guess):
             kiiro(guess,uresLista,i) # <- ez fogja kiírni a terminalba az adott betű helyét a listába 
     if talalat == False:
         print("Nem talált!")
+        return eletek - 1
         #print(uresLista)
     print(uresLista)
 
@@ -134,9 +135,10 @@ while(guessing):
     akaszto(eletek)
     guess = input("Írj egy betűt!: ") # üdvözlő fázis
     # hasonlító logika és döntéshozás az eredményről
-    comparator(randomSzoLista, guess)
-    
+    comparator(randomSzoLista, guess, eletek)
 
-
+    if ",".join(uresLista) == ",".join(randomSzoLista):
+        print("Gartula győztél!")
+        guessing = False
   
 
