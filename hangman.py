@@ -127,9 +127,10 @@ def kiiro (guess,uresLista,i):
 # itt kezdődik a játék
 
 while(guessing):
+    print(f"############################-Életek száma: {eletek}-###############################")
     akaszto(eletek)
     guess = input("Írj egy betűt!: ").lower
-    if comparator(randomSzoLista, guess) == True:
+    
 
   
 
