@@ -22,6 +22,7 @@ words = ["kirakó","kutyaütő","elme","alabástrom","abraka"]
 
 guessing = True
 eletek = 6
+guess = " "
 
 #random szo kiválasztása és darabolása 
 
@@ -58,7 +59,8 @@ def comparator (randomSzoLista, guess):
     if talalat == False:
         print("Nem talált!")
         #print(uresLista)
-    return talalat
+    print(uresLista)
+
 
 #vizualizálja az akasztófát 
 
@@ -127,10 +129,14 @@ def kiiro (guess,uresLista,i):
 # itt kezdődik a játék
 
 while(guessing):
-    print(f"############################-Életek száma: {eletek}-###############################")
+
+    print(f"############################- Életek száma: {eletek} -###############################")
     akaszto(eletek)
-    guess = input("Írj egy betűt!: ").lower
+    guess = input("Írj egy betűt!: ") # üdvözlő fázis
+    # hasonlító logika és döntéshozás az eredményről
+    comparator(randomSzoLista, guess)
     
+
 
   
 
