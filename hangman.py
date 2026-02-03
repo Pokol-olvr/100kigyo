@@ -138,7 +138,8 @@ while(guessing):
     comparator(randomSzoLista, guess, eletek)
 
     if ",".join(uresLista) == ",".join(randomSzoLista):
-        print("Gartula győztél!")
+        print("Gratula győztél!")
         guessing = False
-  
-
+    if eletek == 0:
+        print("Sajnos vesztettél!")
+        guessing = False
